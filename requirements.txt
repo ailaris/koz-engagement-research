@@ -1,8 +1,9 @@
 torch
 torchvision
-opencv-python
+opencv-python==4.11.0.86
 numpy
 pandas
 scikit-learn
 Pillow
 tqdm
+streamlit
