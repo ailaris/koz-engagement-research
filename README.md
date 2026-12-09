@@ -9,7 +9,7 @@ Köz is an educational technology research project exploring computer vision app
 
 This study investigates the trade-off between classification performance and computational efficiency, with a particular focus on lightweight neural network architectures suitable for resource-constrained environments.
 
-The repository contains model implementations, training scripts, trained model weights, preprocessing utilities, and experimental results.
+The repository contains model implementations, training scripts, trained model weights, preprocessing utilities.
 
 ## Research Objective
 
