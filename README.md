@@ -117,8 +117,6 @@ koz-engagement-research/
 │   ├── fusion_weighted_engagement.pt
 │   ├── head_pose_engagement.pt
 │   └── light_fer_engagement.pt
-├── results/
-│   └── Training logs
 ├── benchmark.py
 ├── dataset.py
 ├── labels.py
