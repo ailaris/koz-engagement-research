@@ -1,4 +1,3 @@
-
 # Köz | Student Engagement Estimation
 
 A comparative study of lightweight computer vision models for visual student engagement estimation.
@@ -9,7 +8,7 @@ Köz is an educational technology research project exploring computer vision app
 
 This study investigates the trade-off between classification performance and computational efficiency, with a particular focus on lightweight neural network architectures suitable for resource-constrained environments.
 
-The repository contains model implementations, training scripts, trained model weights, preprocessing utilities.
+The repository contains model implementations, training scripts, pretrained model weights, preprocessing utilities, and an interactive Streamlit application for real-time model comparison.
 
 ## Research Objective
 
@@ -30,7 +29,7 @@ The engagement classification task consists of four levels:
 | 2 | High |
 | 3 | Very High |
 
-### Data preparation
+### Data Preparation
 
 - Training samples: 26,365 frames
 - Validation samples: 6,756 frames
@@ -41,14 +40,12 @@ The engagement classification task consists of four levels:
 
 Approximately 95.5% of the training samples belong to classes 2 and 3, resulting in substantial class imbalance.
 
-The original dataset and extracted facial images are not distributed through this repository.
-
 ## Model Architectures
 
 The study compares five model configurations:
 
 - **Light FER** — a lightweight CNN-based approach inspired by facial expression recognition architectures.
-- **Head Pose** — a compact model exploring head-pose-related visual features.
+- **Head Pose** — a compact CNN inspired by head pose estimation architectures.
 - **CNN + ViT** — a hybrid architecture combining convolutional feature extraction with transformer-based processing.
 - **Fusion** — a two-stream architecture combining facial appearance and motion information derived from consecutive frames.
 - **Weighted Fusion** — a Fusion model configuration incorporating class-weighted training.
@@ -105,7 +102,83 @@ These measurements represent individual model forward passes and exclude face de
 - Head Pose achieved the lowest measured inference latency.
 - A smaller parameter count does not necessarily result in faster inference across different hardware configurations.
 
-The findings partially support the research hypothesis. However, further independent evaluation is required.
+## Live Demonstration
+
+An interactive Streamlit application is included for real-time comparison of three trained models:
+
+| Model | Trainable Parameters |
+|-------|---------------------:|
+| CNN + ViT | 103,884 |
+| Fusion | 11,144 |
+| Weighted Fusion | 11,144 |
+
+### Features
+
+- Live webcam input with automatic face detection.
+- Simultaneous comparison of three models using the same facial input.
+- Four engagement levels: Very Low, Low, High, and Very High.
+- Class probability visualization.
+- Real-time model inference latency.
+- Model parameter count comparison.
+- Temporal smoothing using the three most recent predictions.
+- Local CPU inference without saving camera frames.
+
+Predictions are generated approximately every two seconds, matching the frame sampling interval used during training.
+
+The application estimates visual indicators of engagement rather than directly measuring cognitive attention.
+
+## Installation and Usage
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/ailaris/koz-engagement-research.git
+cd koz-engagement-research
+```
+
+### 2. Create a Virtual Environment
+
+Python 3.12 is recommended.
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the Environment
+
+Windows (PowerShell):
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+macOS / Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 4. Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 5. Launch the Live Demo
+
+```bash
+python -m streamlit run app.py
+```
+
+Open the following address in your browser:
+
+http://localhost:8501
+
+Enable camera access and start the demonstration.
+
+The application uses pretrained model weights included in the repository. No additional training or dataset download is required.
+
+The demo runs locally and can operate offline after the required dependencies have been installed. A publicly hosted version is not currently available.
 
 ## Repository Structure
 
@@ -115,8 +188,9 @@ koz-engagement-research/
 │   ├── cnn_vit_engagement.pt
 │   ├── fusion_engagement.pt
 │   ├── fusion_weighted_engagement.pt
-│   ├── head_pose_engagement.pt
-│   └── light_fer_engagement.pt
+│   └── head_pose_engagement.pt
+├── app.py
+├── inference.py
 ├── benchmark.py
 ├── dataset.py
 ├── labels.py
@@ -127,71 +201,27 @@ koz-engagement-research/
 ├── preprocess.py
 ├── train.py
 ├── train_fusion.py
+├── test_camera.py
+├── test_models.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
-
-## Installation
-
-Create a Python virtual environment:
-
-```bash
-python -m venv .venv
-```
-
-Activate the environment on Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-Install the required dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-For GPU-accelerated execution, install a PyTorch distribution compatible with the available hardware.
-
-## Research Limitations
-
-The reported results should be interpreted within the scope of the experimental setup.
-
-- Substantial class imbalance in DAiSEE.
-- Potential ambiguity in engagement annotations.
-- Frame-level rather than video-level evaluation.
-- Absence of an independent test-set evaluation.
-- No repeated training runs to assess statistical variability.
-- Limited evaluation of generalization across environments.
-- No end-to-end performance evaluation on target edge devices.
-
-Visual behaviour is an indirect indicator of engagement and cannot reliably establish a person's cognitive state.
-
-The current models are intended for research and experimental evaluation, not autonomous student assessment or high-stakes educational decisions.
 
 ## Future Work
 
 - Independent test-set evaluation.
 - Video-level temporal aggregation.
 - Detailed per-class error analysis.
-- Real-time webcam inference prototype.
+- Class-weighted training of CNN + ViT.
 - End-to-end latency benchmarking.
 - Evaluation under varying lighting and camera conditions.
-- Privacy-preserving local inference.
-
-## Project Status
-
-The comparative experimental study has been completed.
-
-A real-time inference prototype is planned as the next stage of development. The system is not currently validated for classroom deployment.
+- Deployment on resource-constrained devices.
 
 ## Authors
 
 - Adina Ibraimova
 - Zhanerke Almakhan
-
-Bilim-Innovation Lyceum, Kazakhstan
 
 Research project, 2026.
 
@@ -206,3 +236,4 @@ AI-assisted tools were used during code development.
 - [DAiSEE: Dataset for Affective States in E-Environments](https://people.iith.ac.in/vineethnb/resources/daisee/index.html)
 - [PyTorch](https://pytorch.org/)
 - [OpenCV](https://opencv.org/)
+- [Streamlit](https://streamlit.io/)
